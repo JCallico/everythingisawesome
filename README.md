@@ -54,7 +54,7 @@ This monorepo contains four main components:
 - **Responsive Design** - Mobile-first approach
 
 ### Backend
-- **Node.js 22** - JavaScript runtime
+- **Node.js 22.13+** - JavaScript runtime
 - **Express.js** - Web application framework
 - **fs-extra** - Enhanced file system operations
 - **node-cron** - Scheduled task management
@@ -127,7 +127,7 @@ This monorepo contains four main components:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ and npm 8+
+- Node.js 22.13+ and npm 8+
 - For mobile development: Expo CLI
 - Git for version control
 

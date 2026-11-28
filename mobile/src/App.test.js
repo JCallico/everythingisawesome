@@ -13,8 +13,8 @@ const SimpleMobileComponent = () => {
 };
 
 describe('Mobile Application Tests', () => {
-  test('renders simple mobile component without crashing', () => {
-    const { getByTestId } = render(<SimpleMobileComponent />);
+  test('renders simple mobile component without crashing', async () => {
+    const { getByTestId } = await render(<SimpleMobileComponent />);
     
     // Test that the component renders and we can find our test elements
     expect(getByTestId('simple-mobile-component')).toBeTruthy();
@@ -22,8 +22,8 @@ describe('Mobile Application Tests', () => {
     expect(getByTestId('app-description')).toBeTruthy();
   });
 
-  test('displays correct text content', () => {
-    const { getByText } = render(<SimpleMobileComponent />);
+  test('displays correct text content', async () => {
+    const { getByText } = await render(<SimpleMobileComponent />);
     
     expect(getByText('Everything Is Awesome Mobile')).toBeTruthy();
     expect(getByText('Testing the mobile application')).toBeTruthy();

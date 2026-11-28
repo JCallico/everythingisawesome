@@ -97,7 +97,7 @@ This is a cross-platform monorepo for "Everything Is Awesome" - a positive news 
 ### Key Technologies
 - **Frontend**: React 19, React Router DOM 7, CSS3 with glassmorphism
 - **Mobile**: React Native, Expo SDK, React Navigation
-- **Backend**: Node.js 22, Express.js, fs-extra
+- **Backend**: Node.js 22.13+, Express.js, fs-extra
 - **Data**: JSON files, AI analysis with Grok API
 - **Deployment**: Azure Web Apps
 

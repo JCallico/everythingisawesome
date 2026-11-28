@@ -33,7 +33,7 @@ A React Native mobile application that brings the optimistic news experience to 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22.13+
 - Expo CLI (`npm install -g @expo/cli`)
 - For iOS: Xcode (macOS only)
 - For Android: Android Studio
@@ -152,8 +152,8 @@ Each story includes:
 ## 🛠️ Technical Stack
 
 ### Core Technologies
-- **React Native 0.79.4** - Mobile framework
-- **Expo 53** - Development platform
+- **React Native 0.88.1** - Mobile framework
+- **Expo 58** - Development platform
 - **React Navigation 7** - Navigation system
 - **React 19** - UI library
 

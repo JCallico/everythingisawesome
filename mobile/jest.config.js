@@ -1,9 +1,10 @@
 module.exports = {
   preset: 'jest-expo',
   testEnvironment: 'node',
+  moduleDirectories: ['<rootDir>/node_modules', 'node_modules'],
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.js'],
   transformIgnorePatterns: [
-    'node_modules/(?!(jest-)?react-native|@react-native|@expo|expo|@react-navigation|react-native-vector-icons|react-native-safe-area-context|react-native-screens|react-native-pager-view|react-native-gesture-handler|react-native-reanimated)',
+    'node_modules/(?!((.pnpm)|(jest-)?react-native|@react-native(-community)?|@expo|expo|@react-navigation|react-native-vector-icons|react-native-safe-area-context|react-native-screens|react-native-pager-view|react-native-gesture-handler|react-native-reanimated|react-native-worklets))',
   ],
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',

@@ -18,7 +18,7 @@ This comprehensive guide covers both local development setup and production depl
 ## 🚀 Quick Start Development
 
 ### Prerequisites
-- **Node.js 22+** - Required for all components
+- **Node.js 22.13+** - Required for all components
 - **npm** - Package manager
 - **Expo CLI** - For mobile development: `npm install -g @expo/cli`
 - **Git** - Version control

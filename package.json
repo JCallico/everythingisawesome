@@ -38,27 +38,30 @@
     "setup": "pnpm install && echo '\\n✅ Setup complete! Don\\'t forget to:' && echo '1. Add your GROK_API_KEY to the .env file' && echo '2. Add your NEWS_API_KEY to the .env file' && echo '3. Optional: Customize GROK_MODEL and token limits (defaults provided for grok-3)' && echo '4. For grok-4: uncomment grok-4 token values in .env and set GROK_MODEL=grok-4-latest' && echo '5. Run \"npm run generate-themed-fallbacks\" to create the themed fallback images' && echo '6. Run \"npm run dev\" for web + server' && echo '7. Run \"npm run dev:mobile\" for mobile + server' && echo '8. Run \"npm run dev:all\" for web + mobile + server' && echo '9. Visit http://localhost:3000 for web or use Expo app for mobile'"
   },
   "dependencies": {
-    "@azure/identity": "4.11.1",
-    "@azure/storage-blob": "12.28.0",
-    "axios": "^1.12.0",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.0",
-    "expo": "^53.0.19",
-    "express": "^5.1.0",
-    "fs-extra": "^11.3.0",
-    "fuzzball": "^2.2.2",
-    "moment": "^2.30.1",
-    "newsapi": "^2.4.1",
-    "node-cron": "^4.2.1"
+    "@azure/identity": "4.14.1",
+    "@azure/storage-blob": "12.34.0",
+    "axios": "^1.21.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "expo": "^58.1.0",
+    "express": "^5.3.0",
+    "fs-extra": "^11.4.1",
+    "fuzzball": "^2.2.6",
+    "moment": "^2.31.0",
+    "newsapi": "^2.5.0",
+    "node-cron": "^4.6.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.30.1",
-    "concurrently": "^9.2.0",
-    "eslint": "^9.30.1",
-    "nodemon": "^3.1.10"
+    "@eslint/js": "^9.39.5",
+    "concurrently": "^10.0.7",
+    "eslint": "^9.39.5",
+    "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <=11.0.0": ">=11.0.9"
   },
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=22.13.0",
     "npm": ">=8.0.0"
   },
   "keywords": [

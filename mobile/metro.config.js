@@ -20,7 +20,6 @@ config.resolver.nodeModulesPaths = [
 // Exclude server files from being bundled
 config.resolver.blockList = [
   /.*\/server\/.*/,
-  /server\/.*/,
   new RegExp(path.resolve(__dirname, '../server') + '/.*'),
 ];
 
