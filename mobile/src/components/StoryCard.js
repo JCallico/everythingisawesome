@@ -63,7 +63,7 @@ const StoryCard = ({ story, getStoryImage, _onLinkPress, _onSharePress }) => {
                   <Text style={styles.opinionToggleIcon}>
                     {expandedOpinion ? '▼' : '▶'}
                   </Text>
-                  <Text style={styles.opinionSubtitle}>Grok's Take</Text>
+                  <Text style={styles.opinionSubtitle}>AI's Take</Text>
                 </TouchableOpacity>
                 {expandedOpinion && (
                   <Text style={styles.storyOpinion}>

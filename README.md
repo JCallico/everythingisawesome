@@ -62,11 +62,11 @@ This monorepo contains four main components:
 - **dotenv** - Environment variable management
 
 ### AI & APIs
-- **Multi-Model AI Support** - Configurable to use either **xAI (Grok)** or **Google (Gemini)** for intelligent content analysis.
-- **Advanced Sentiment Analysis** - Uses Grok-3 or Gemini Flash to filter for positivity, hope, and genuine inspiration.
+- **Multi-Model AI Support** - Configurable to use **xAI (Grok)**, **Google (Gemini)**, **Anthropic (Claude)**, **OpenAI**, or **OpenCode** for intelligent content analysis.
+- **Advanced Sentiment Analysis** - Uses the selected provider to filter for positivity, hope, and genuine inspiration.
 - **AI Opinion Generation** - Generates "AI's Take" analysis for every top story.
 - **NewsAPI** - Real-time news data from 100+ diverse sources.
-- **AI Image Generation** - Integration with **Grok-2** (xAI) or **Gemini 2.0 Flash / Imagen 3** (Google) for custom story illustrations.
+- **AI Image Generation** - Uses Grok, Gemini, OpenAI, or OpenCode image models for custom story illustrations; Claude uses themed fallback images.
 - **Advanced Prompting** - Specialized prompt engineering to distinguish genuine content from promotional material.
 - **Generic Duplicate Detection** - Fuzzy string matching algorithms with scientifically optimized thresholds.
 
@@ -97,7 +97,7 @@ This monorepo contains four main components:
 
 ### 🌐 Web Application
 - **Real News Sources**: Fetches authentic articles from 100+ news providers via NewsAPI
-- **Advanced AI Curation**: Uses advanced AI (Grok/Gemini) with specialized prompts to distinguish genuine inspiring content from commercial promotions, includes AI-generated opinionated commentary
+- **Advanced AI Curation**: Uses the configured provider (Grok, Gemini, Claude, OpenAI, or OpenCode) with specialized prompts to distinguish genuine inspiring content from commercial promotions, includes AI-generated opinionated commentary
 - **AI-Generated Images**: Custom images generated using AI based on story themes with fallback category images
 - **Proprietary Awesome Index**: Advanced 6-step algorithm (50-100 scale) with anti-commercial filtering and duplicate detection
 - **Generic Duplicate Detection**: Advanced fuzzy string matching using 12 similarity algorithms with 100% accuracy on test data
@@ -144,7 +144,7 @@ npm run install-all
 # Set up environment variables
 # Copy .env.example to .env and add your API keys:
 # - NEWS_API_KEY=your_news_api_key
-# - AI_PROVIDER=gemini (or grok)
+# - AI_PROVIDER=gemini (or grok, claude, openai, opencode)
 #  
 # For Gemini (Default/Recommended):
 # - GEMINI_API_KEY=your_gemini_api_key
@@ -160,6 +160,22 @@ npm run install-all
 # - GROK_SUMMARY_MAX_TOKENS=100 (optional - has default, use 250 for grok-4)
 # - GROK_IMAGE_PROMPT_MAX_TOKENS=150 (optional - has default, use 300 for grok-4)
 # - GROK_OPINION_MAX_TOKENS=300 (optional - has default for opinion generation)
+#
+# For Claude (text processing with themed fallback images):
+# - CLAUDE_API_KEY=your_claude_api_key
+# - CLAUDE_MODEL=claude-sonnet-5-5
+#
+# For OpenAI:
+# - OPENAI_API_KEY=your_openai_api_key
+# - OPENAI_MODEL=gpt-6-luna
+# - OPENAI_IMAGE_MODEL=gpt-image-2.5-flare
+#
+# For OpenCode:
+# - OPENCODE_API_KEY=your_opencode_api_key
+# - OPENCODE_MODEL=kimi-k3
+# - OPENCODE_IMAGE_MODEL=gpt-image-2.5-sunburst
+# - Optional: OPENCODE_SESSION_ID=your_batch_session_id
+# - Optional Go endpoint: OPENCODE_API_URL=https://opencode.ai/inference/go/openai/v1/chat/completions
 #
 # For Azure Blob Storage (optional - local file system used by default):
 # - AZURE_STORAGE_ENABLED=true (set to enable Azure Blob Storage)
@@ -533,7 +549,7 @@ The application uses a sophisticated **6-step curation process** to surface genu
 - **Sentiment Threshold**: Removes articles scoring below 40/100 in positivity
 - **Commercial Content Detection**: AI-powered identification of sales/promotional content
 
-### Step 3: Enhanced AI Analysis with Grok-3-Latest
+### Step 3: Enhanced AI Analysis with the Selected Provider
 - **Anti-Commercial Filtering**: Product sales/promotional content automatically scored 0-20
 - **Main Event Focus**: Algorithm evaluates the primary news event, not just positive entities mentioned
 - **Negative Event Detection**: Stories about crimes, scams, or disasters score low even if good organizations are mentioned
@@ -564,8 +580,8 @@ Advanced duplicate story detection using cutting-edge fuzzy string matching:
 - Sorts by awesome_index in descending order
 - Removes duplicate stories using generic fuzzy matching algorithm
 - Selects top 10 most inspiring unique stories (or all if fewer than 10 qualify)
-- **Custom Image Generation**: AI-created visuals using Grok-2-image based on story themes
-- **Grok's Opinion Analysis**: AI-generated opinionated commentary providing critical perspective on each story
+- **Custom Image Generation**: AI-created visuals using the configured image-capable provider based on story themes
+- **AI Opinion Analysis**: AI-generated opinionated commentary providing critical perspective on each story
 - **Themed Fallbacks**: Pre-generated category images when AI generation fails
 - Preserves authentic source URLs for credibility
 
@@ -711,7 +727,7 @@ This project demonstrates the power of combining real journalism with AI analysi
 
 ### Themed Fallback Images
 
-The application uses Grok AI to generate unique, contextual images for each news story. When image generation fails, it falls back to themed images that match the story content:
+The application uses the configured AI provider to generate unique, contextual images for each news story. When image generation fails, it falls back to themed images that match the story content:
 
 **Available Themes:**
 - **Medical/Health**: Medical research and healthcare imagery
@@ -737,7 +753,7 @@ The application features advanced AI-powered image generation for visual storyte
 
 ### Image Generation Process:
 - **Story-Specific Images**: Each news story gets a unique AI-generated image based on its content
-- **Grok AI Integration**: Uses X.AI's Grok image generation API for high-quality visuals
+- **Configurable AI Integration**: Uses the selected provider's image generation API for high-quality visuals
 - **Intelligent Prompting**: Analyzes story content to create relevant, inspiring image prompts
 - **Fallback System**: 9 themed fallback images (technology, medical, environment, etc.) for reliability
 - **Persistent Storage**: Images saved to `/data/generated-images/` and preserved between deployments

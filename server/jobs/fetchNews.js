@@ -27,11 +27,21 @@ console.log('🔑 Environment Variables Check:');
 console.log(`   AI_PROVIDER: ${aiProvider}`);
 console.log(`   GROK_API_KEY: ${process.env.GROK_API_KEY ? 'SET' : 'MISSING'}`);
 console.log(`   GEMINI_API_KEY: ${process.env.GEMINI_API_KEY ? 'SET' : 'MISSING'}`);
+console.log(`   CLAUDE_API_KEY: ${process.env.CLAUDE_API_KEY ? 'SET' : 'MISSING'}`);
+console.log(`   OPENAI_API_KEY: ${process.env.OPENAI_API_KEY ? 'SET' : 'MISSING'}`);
+console.log(`   OPENCODE_API_KEY: ${process.env.OPENCODE_API_KEY ? 'SET' : 'MISSING'}`);
 console.log(`   NEWS_API_KEY: ${process.env.NEWS_API_KEY ? 'SET' : 'MISSING'}`);
 
 // Exit early if critical variables are missing
-const isAiKeyMissing = (aiProvider === 'grok' && !process.env.GROK_API_KEY) || 
-                       (aiProvider === 'gemini' && !process.env.GEMINI_API_KEY);
+const providerKeyNames = {
+  grok: 'GROK_API_KEY',
+  gemini: 'GEMINI_API_KEY',
+  claude: 'CLAUDE_API_KEY',
+  openai: 'OPENAI_API_KEY',
+  opencode: 'OPENCODE_API_KEY'
+};
+const requiredAiKeyName = providerKeyNames[aiProvider];
+const isAiKeyMissing = requiredAiKeyName && !process.env[requiredAiKeyName];
 
 if (isAiKeyMissing || !process.env.NEWS_API_KEY) {
   console.error('❌ Critical environment variables missing. Cannot proceed.');
@@ -222,7 +232,7 @@ const generateStoryImage = async (story, storyIndex) => {
 
 
 
-// Create a basic image prompt without using Grok
+// Create a basic image prompt without using AI
 const createBasicImagePrompt = (story) => {
   // Detect the main theme and create appropriate prompt using unified theme system
   const themes = {

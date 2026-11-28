@@ -98,7 +98,7 @@ This is a cross-platform monorepo for "Everything Is Awesome" - a positive news 
 - **Frontend**: React 19, React Router DOM 7, CSS3 with glassmorphism
 - **Mobile**: React Native, Expo SDK, React Navigation
 - **Backend**: Node.js 22.13+, Express.js, fs-extra
-- **Data**: JSON files, AI analysis with Grok API
+- **Data**: JSON files, AI analysis with the configured provider
 - **Deployment**: Azure Web Apps
 
 ## Code Style & Patterns
@@ -133,7 +133,8 @@ This is a cross-platform monorepo for "Everything Is Awesome" - a positive news 
 - Images are generated and stored in `/data/generated-images`
 
 ### AI Integration
-- Uses Grok API for sentiment analysis and story processing
+- Supports Grok, Gemini, Claude, OpenAI, and OpenCode for sentiment analysis and story processing
+- Provider adapters are in `server/ai/`; shared text operations use `TextAIService`
 - Analyzes news articles for positivity and hope
 - Generates themed content and categorization
 - Fallback images generated for different themes
@@ -202,7 +203,9 @@ This is a cross-platform monorepo for "Everything Is Awesome" - a positive news 
 ## Environment Configuration
 
 ### Required Environment Variables
-- `GROK_API_KEY` - For AI analysis
+- `AI_PROVIDER` - `grok`, `gemini`, `claude`, `openai`, or `opencode`
+- Provider-specific API keys: `GROK_API_KEY`, `GEMINI_API_KEY`, `CLAUDE_API_KEY`, `OPENAI_API_KEY`, or `OPENCODE_API_KEY`
+- `GROK_API_KEY` - For AI analysis when Grok is selected
 - `GROK_MODEL` - AI text analysis model (defaults to grok-3-latest)
 - `GROK_IMAGE_MODEL` - AI image generation model (defaults to grok-2-image)
 - `GROK_SENTIMENT_MAX_TOKENS` - Max tokens for sentiment analysis (10 for grok-3, 200 for grok-4)

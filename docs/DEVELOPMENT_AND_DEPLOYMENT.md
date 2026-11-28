@@ -266,7 +266,7 @@ az storage account keys list --account-name mystorageaccount --resource-group my
 # In .env for local development
 
 # Required for AI Features (Choose One Provider)
-AI_PROVIDER=gemini # or grok
+AI_PROVIDER=gemini # grok, gemini, claude, openai, or opencode
 
 # Gemini Configuration (Recommended)
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -278,6 +278,22 @@ GEMINI_OPINION_MAX_TOKENS=2000
 GROK_API_KEY=your_grok_api_key_here
 GROK_MODEL=grok-3-latest
 GROK_IMAGE_MODEL=grok-2-image
+
+# Claude Configuration (uses themed fallback images)
+CLAUDE_API_KEY=your_claude_api_key_here
+CLAUDE_MODEL=claude-sonnet-5-5
+
+# OpenAI Configuration
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_MODEL=gpt-6-luna
+OPENAI_IMAGE_MODEL=gpt-image-2.5-flare
+
+# OpenCode Configuration
+OPENCODE_API_KEY=your_opencode_api_key_here
+OPENCODE_MODEL=kimi-k3
+OPENCODE_IMAGE_MODEL=gpt-image-2.5-sunburst
+# Optional Go text endpoint:
+# OPENCODE_API_URL=https://opencode.ai/inference/go/openai/v1/chat/completions
 
 # Azure Storage (Optional)
 AZURE_STORAGE_ACCOUNT_NAME=mystorageaccount
@@ -301,9 +317,11 @@ AZURE_STORAGE_CONTAINER_NAME=data
 Create a `.env` file in the root directory:
 
 ```env
-# Required for news fetching and AI analysis
-GROK_API_KEY=your_grok_api_key_here
+# Required for news fetching and AI analysis (Grok example)
 NEWS_API_KEY=your_news_api_key_here
+AI_PROVIDER=grok
+GROK_API_KEY=your_grok_api_key_here
+# See above for Gemini, Claude, OpenAI, and OpenCode configuration.
 
 # AI Model Configuration (optional - defaults provided)
 GROK_MODEL=grok-3-latest
@@ -338,6 +356,8 @@ MAX_ARTICLES_TO_PROCESS=50
 ```
 
 ### API Key Setup
+Choose the provider selected by `AI_PROVIDER` and configure its API key. Claude supports text operations and uses themed fallback images. OpenAI and OpenCode support both text and image generation. OpenCode defaults to its Models API; set `OPENCODE_API_URL` to `https://opencode.ai/inference/go/openai/v1/chat/completions` to use an OpenCode Go text model.
+
 1. **Grok API Key:**
    - Sign up at [x.ai](https://x.ai)
    - Navigate to API section

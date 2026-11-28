@@ -64,8 +64,8 @@ This document describes the steps to set up and deploy the Everything Is Awesome
   ```env
   NEWS_API_KEY=your_news_api_key
   
-  # Choose one provider:
-  AI_PROVIDER=gemini # or grok
+  # Choose one provider: grok, gemini, claude, openai, or opencode
+  AI_PROVIDER=gemini
   
   # Gemini Config
   GEMINI_API_KEY=your_gemini_key
@@ -76,6 +76,20 @@ This document describes the steps to set up and deploy the Everything Is Awesome
   # Grok Config
   GROK_API_KEY=your_grok_key
   GROK_MODEL=grok-3-latest
+
+  # Claude Config (uses themed fallback images)
+  CLAUDE_API_KEY=your_claude_key
+  CLAUDE_MODEL=claude-sonnet-5-5
+
+  # OpenAI Config
+  OPENAI_API_KEY=your_openai_key
+  OPENAI_MODEL=gpt-6-luna
+  OPENAI_IMAGE_MODEL=gpt-image-2.5-flare
+
+  # OpenCode Config
+  OPENCODE_API_KEY=your_opencode_key
+  OPENCODE_MODEL=kimi-k3
+  OPENCODE_IMAGE_MODEL=gpt-image-2.5-sunburst
 
   NODE_ENV=production
   PORT=3001

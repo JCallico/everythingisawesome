@@ -12,7 +12,7 @@ News articles displayed on this platform are sourced from **NewsAPI** ([newsapi.
 
 ### AI-Generated Content
 
-The "Awesome Index" scores, news summaries, and article images are generated using **Grok AI** technology. These AI-generated elements are interpretative and should not be considered as factual reporting or professional analysis. The AI processing may introduce biases, inaccuracies, or misinterpretations of the original content.
+The "Awesome Index" scores, news summaries, and article images are generated using the configured **AI provider**. These AI-generated elements are interpretative and should not be considered as factual reporting or professional analysis. The AI processing may introduce biases, inaccuracies, or misinterpretations of the original content.
 
 ### Generated Images
 
@@ -38,7 +38,7 @@ Original news content remains the property of respective publishers. AI-generate
 
 ## Third-Party Services
 
-This application relies on third-party services including NewsAPI and Grok AI. We are not responsible for the availability, accuracy, or functionality of these external services. Service interruptions may affect the application's performance.
+This application relies on third-party services including NewsAPI and the selected AI provider (Grok, Gemini, Claude, OpenAI, or OpenCode). We are not responsible for the availability, accuracy, or functionality of these external services. Service interruptions may affect the application's performance.
 
 ## Privacy & Data
 

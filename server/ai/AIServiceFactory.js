@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
 import { GrokAIService } from './GrokAIService.js';
 import { GeminiAIService } from './GeminiAIService.js';
+import { ClaudeAIService } from './ClaudeAIService.js';
+import { OpenAIAIService } from './OpenAIAIService.js';
+import { OpenCodeAIService } from './OpenCodeAIService.js';
 
 // Load environment variables
 dotenv.config();
@@ -42,6 +45,12 @@ export function createAIService() {
   } else if (provider === 'grok') {
     // Default to Grok
     aiServiceInstance = new GrokAIService();
+  } else if (provider === 'claude') {
+    aiServiceInstance = new ClaudeAIService();
+  } else if (provider === 'openai') {
+    aiServiceInstance = new OpenAIAIService();
+  } else if (provider === 'opencode') {
+    aiServiceInstance = new OpenCodeAIService();
   } else {
     console.warn(`⚠️ Unknown AI provider '${provider}', defaulting to Grok`);
     aiServiceInstance = new GrokAIService();

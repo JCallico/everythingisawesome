@@ -9,7 +9,7 @@ export class AIService {
 
   /**
    * Returns the name of the AI provider
-   * @returns {string} - The provider name (e.g., "Grok", "Gemini")
+   * @returns {string} - The provider name (e.g., "Grok", "Gemini", "Claude", "OpenAI", "OpenCode")
    */
   getProviderName() {
     throw new Error('Method not implemented');
