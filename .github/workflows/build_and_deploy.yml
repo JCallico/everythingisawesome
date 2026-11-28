@@ -369,14 +369,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" '
             set -e
             cd ~
-            sudo -i -u everythingisawesome bash -c "
-              set -e
-              if ! git diff --quiet -- pnpm-lock.yaml; then
-                echo \"Removing stale generated pnpm-lock.yaml changes before deployment\"
-                git show HEAD:pnpm-lock.yaml > pnpm-lock.yaml
-              fi
-              git pull --ff-only && pnpm install --recursive --frozen-lockfile && pnpm run build && pm2 restart everythingisawesome
-            "
+            sudo -i -u everythingisawesome bash -c "set -e; if ! git diff --quiet -- pnpm-lock.yaml; then echo \"Removing stale generated pnpm-lock.yaml changes before deployment\"; git show HEAD:pnpm-lock.yaml > pnpm-lock.yaml; fi; git pull --ff-only && pnpm install --recursive --frozen-lockfile && pnpm run build && pm2 restart everythingisawesome"
           '
           echo "✅ SSH deployment complete"
 
